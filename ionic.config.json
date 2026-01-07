@@ -1,0 +1,7 @@
+{
+  "name": "miProyectoIonic",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
