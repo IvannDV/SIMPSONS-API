@@ -1,2 +1,77 @@
 // For information on how to create your own theme, please refer to:
 // https://ionicframework.com/docs/theming/
+
+/** Simpsons Theme Colors **/
+:root {
+  /** primary - Amarillo Simpsons **/
+  --ion-color-primary: #FFD90F;
+  --ion-color-primary-rgb: 255, 217, 15;
+  --ion-color-primary-contrast: #000000;
+  --ion-color-primary-contrast-rgb: 0, 0, 0;
+  --ion-color-primary-shade: #e0bf0d;
+  --ion-color-primary-tint: #ffdd27;
+
+  /** secondary - Azul cielo **/
+  --ion-color-secondary: #6FB7E9;
+  --ion-color-secondary-rgb: 111, 183, 233;
+  --ion-color-secondary-contrast: #000000;
+  --ion-color-secondary-contrast-rgb: 0, 0, 0;
+  --ion-color-secondary-shade: #62a1cd;
+  --ion-color-secondary-tint: #7dbeeb;
+
+  /** tertiary - Rosa **/
+  --ion-color-tertiary: #FD5B78;
+  --ion-color-tertiary-rgb: 253, 91, 120;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #df506a;
+  --ion-color-tertiary-tint: #fd6b86;
+
+  /** success - Verde **/
+  --ion-color-success: #7EC850;
+  --ion-color-success-rgb: 126, 200, 80;
+  --ion-color-success-contrast: #000000;
+  --ion-color-success-contrast-rgb: 0, 0, 0;
+  --ion-color-success-shade: #6fb046;
+  --ion-color-success-tint: #8bce62;
+
+  /** warning - Naranja **/
+  --ion-color-warning: #FF9500;
+  --ion-color-warning-rgb: 255, 149, 0;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0, 0, 0;
+  --ion-color-warning-shade: #e08300;
+  --ion-color-warning-tint: #ffa01a;
+
+  /** danger - Rojo **/
+  --ion-color-danger: #F77F00;
+  --ion-color-danger-rgb: 247, 127, 0;
+  --ion-color-danger-contrast: #000000;
+  --ion-color-danger-contrast-rgb: 0, 0, 0;
+  --ion-color-danger-shade: #d97000;
+  --ion-color-danger-tint: #f88c1a;
+
+  /** light **/
+  --ion-color-light: #FFF5E1;
+  --ion-color-light-rgb: 255, 245, 225;
+  --ion-color-light-contrast: #000000;
+  --ion-color-light-contrast-rgb: 0, 0, 0;
+  --ion-color-light-shade: #e0d8c6;
+  --ion-color-light-tint: #fff6e4;
+
+  /** medium **/
+  --ion-color-medium: #92949c;
+  --ion-color-medium-rgb: 146, 148, 156;
+  --ion-color-medium-contrast: #000000;
+  --ion-color-medium-contrast-rgb: 0, 0, 0;
+  --ion-color-medium-shade: #808289;
+  --ion-color-medium-tint: #9d9fa6;
+
+  /** dark **/
+  --ion-color-dark: #222428;
+  --ion-color-dark-rgb: 34, 36, 40;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #1e2023;
+  --ion-color-dark-tint: #383a3e;
+}

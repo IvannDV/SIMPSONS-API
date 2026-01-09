@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Cabeza (amarilla) -->
+  <circle cx="100" cy="80" r="45" fill="#FDD835" stroke="#D4A500" stroke-width="2"/>
+  
+  <!-- Orejas -->
+  <circle cx="65" cy="50" r="12" fill="#FDD835" stroke="#D4A500" stroke-width="1.5"/>
+  <circle cx="135" cy="50" r="12" fill="#FDD835" stroke="#D4A500" stroke-width="1.5"/>
+  
+  <!-- Pico/Nariz -->
+  <ellipse cx="100" cy="85" rx="8" ry="12" fill="#FFB300" stroke="#D4A500" stroke-width="1"/>
+  
+  <!-- Ojo izquierdo -->
+  <circle cx="85" cy="75" r="6" fill="white" stroke="#000" stroke-width="1"/>
+  <circle cx="85" cy="75" r="3" fill="black"/>
+  
+  <!-- Ojo derecho -->
+  <circle cx="115" cy="75" r="6" fill="white" stroke="#000" stroke-width="1"/>
+  <circle cx="115" cy="75" r="3" fill="black"/>
+  
+  <!-- Boca -->
+  <path d="M 90 95 Q 100 105 110 95" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
+  
+  <!-- Cabello/Púas -->
+  <path d="M 75 40 Q 75 20 85 15" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 100 35 Q 100 10 100 5" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 125 40 Q 125 20 115 15" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round"/>
+  
+  <!-- Cuerpo (rojo) -->
+  <rect x="70" y="125" width="60" height="50" rx="8" fill="#FF6B35" stroke="#D4A500" stroke-width="2"/>
+  
+  <!-- Botones del cuerpo -->
+  <circle cx="85" cy="145" r="3" fill="#000"/>
+  <circle cx="100" cy="150" r="3" fill="#000"/>
+  <circle cx="115" cy="145" r="3" fill="#000"/>
+  
+  <!-- Brazos -->
+  <rect x="40" y="135" width="35" height="15" rx="7.5" fill="#FDD835" stroke="#D4A500" stroke-width="1.5"/>
+  <rect x="125" y="135" width="35" height="15" rx="7.5" fill="#FDD835" stroke="#D4A500" stroke-width="1.5"/>
+  
+  <!-- Piernas (color azul) -->
+  <rect x="80" y="175" width="12" height="25" fill="#4A90E2" stroke="#D4A500" stroke-width="1.5"/>
+  <rect x="108" y="175" width="12" height="25" fill="#4A90E2" stroke="#D4A500" stroke-width="1.5"/>
+  
+  <!-- Zapatos -->
+  <rect x="75" y="200" width="22" height="8" rx="2" fill="#000"/>
+  <rect x="103" y="200" width="22" height="8" rx="2" fill="#000"/>
+</svg>

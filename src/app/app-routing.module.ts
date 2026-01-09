@@ -11,6 +11,30 @@ const routes: Routes = [
     redirectTo: 'home',
     pathMatch: 'full'
   },
+  {
+    path: 'characters',
+    loadChildren: () => import('./characters/characters.module').then( m => m.CharactersPageModule)
+  },
+  {
+    path: 'episodes',
+    loadChildren: () => import('./episodes/episodes.module').then( m => m.EpisodesPageModule)
+  },
+  {
+    path: 'quotes',
+    loadChildren: () => import('./quotes/quotes.module').then( m => m.QuotesPageModule)
+  },
+  {
+    path: 'locations',
+    loadChildren: () => import('./locations/locations.module').then( m => m.LocationsPageModule)
+  },
+  {
+    path: 'character-detail/:id',
+    loadChildren: () => import('./character-detail/character-detail.module').then( m => m.CharacterDetailPageModule)
+  },
+  {
+    path: 'character-detail',
+    loadChildren: () => import('./character-detail/character-detail.module').then( m => m.CharacterDetailPageModule)
+  },
 ];
 
 @NgModule({

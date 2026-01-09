@@ -1,0 +1,74 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Frases de Los Simpsons</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="content-container">
+    
+    <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+
+    <div *ngIf="error" class="error-state">
+      <ion-icon name="alert-circle"></ion-icon>
+      <p>{{ error }}</p>
+      <ion-button color="primary" (click)="loadQuotes()">Reintentar</ion-button>
+    </div>
+
+    <ng-container *ngIf="!loading && !error">
+      <!-- Frase destacada del día -->
+      <ion-card class="featured-quote" *ngIf="randomQuote">
+        <ion-card-header>
+          <ion-card-subtitle>
+            <ion-icon name="star"></ion-icon> Frase del Momento
+          </ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="quote-emoji">{{ randomQuote.image }}</div>
+          <p class="quote-text featured">"{{ randomQuote.quote }}"</p>
+          <p class="quote-author featured">- {{ randomQuote.character }}</p>
+          <ion-button expand="block" fill="outline" (click)="getRandomQuote()">
+            <ion-icon slot="start" name="refresh"></ion-icon>
+            Nueva Frase
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Filtro por personaje -->
+      <div class="filter-container">
+        <ion-item>
+          <ion-label>Filtrar por personaje:</ion-label>
+          <ion-select [(ngModel)]="selectedCharacter" (ionChange)="filterByCharacter($event)" interface="popover">
+            <ion-select-option value="all">Todos</ion-select-option>
+            <ion-select-option *ngFor="let character of characters" [value]="character">
+              {{ character }}
+            </ion-select-option>
+          </ion-select>
+        </ion-item>
+      </div>
+
+      <!-- Lista de frases -->
+      <div class="quotes-header">
+        <h2>Todas las Frases ({{ filteredQuotes.length }})</h2>
+      </div>
+
+      <ion-card *ngFor="let quote of filteredQuotes" class="quote-card">
+        <ion-card-content>
+          <div class="quote-content">
+            <span class="quote-emoji">{{ quote.image }}</span>
+            <div class="quote-body">
+              <p class="quote-text">"{{ quote.quote }}"</p>
+              <p class="quote-author">- {{ quote.character }}</p>
+            </div>
+          </div>
+          <ion-button size="small" fill="clear" (click)="shareQuote(quote)">
+            <ion-icon slot="icon-only" name="share-social"></ion-icon>
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
+  </div>
+</ion-content>

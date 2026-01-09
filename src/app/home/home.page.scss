@@ -1,27 +1,266 @@
-#container {
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700;900&display=swap');
 
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.5rem;
+  padding-top: 6rem;
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 0 0 auto;
+  margin-bottom: 0.3rem;
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 140px;
+  margin-bottom: 0rem;
 
-  color: #8c8c8c;
+  .simpson-logo {
+    max-width: 200px;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+}
 
+.app-title {
+  font-family: 'Fredoka', 'Comic Sans MS', cursive, sans-serif;
+  font-size: 2.3rem;
+  font-weight: 900;
+  color: #FF9500;
+  text-shadow: 
+    3px 3px 0px #333,
+    -1px -1px 0px #FFD700,
+    0px 0px 15px rgba(255, 149, 0, 0.3);
   margin: 0;
+  letter-spacing: 2px;
+  text-transform: capitalize;
+  line-height: 1;
 }
 
-#container a {
-  text-decoration: none;
+.buttons-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  flex: 1;
+  justify-content: flex-start;
+  margin-top: 2.2rem;
+  padding-bottom: 0.5rem;
+
+  .button-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+  }
+
+  .mosaic-button {
+    --padding-start: 0 !important;
+    --padding-end: 0 !important;
+    --background: transparent !important;
+    --color: #000000 !important;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s, box-shadow 0.2s;
+    background: linear-gradient(135deg, #FFD90F 0%, #FFA500 100%) !important;
+    border: 3px solid #e0bf0d;
+
+    &:active {
+      transform: scale(0.94);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    // Variantes de colores individuales
+    &.btn-characters {
+      background: linear-gradient(135deg, #FFD90F 0%, #FFA500 100%) !important;
+      border-color: #e0bf0d;
+    }
+
+    &.btn-episodes {
+      background: linear-gradient(135deg, #FD5B78 0%, #ff8fa3 100%) !important;
+      border-color: #df506a;
+    }
+
+    &.btn-quotes {
+      background: linear-gradient(135deg, #6FB7E9 0%, #75C9F1 100%) !important;
+      border-color: #62a1cd;
+    }
+
+    &.btn-locations {
+      background: linear-gradient(135deg, #7EC850 0%, #a0d97c 100%) !important;
+      border-color: #6fb046;
+    }
+
+    .button-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      text-align: center;
+      padding: 0.5rem;
+
+      ion-icon {
+        font-size: 2.2rem;
+      }
+
+      span {
+        font-size: 0.85rem;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+    }
+  }
+}
+
+ion-header {
+  ion-toolbar {
+    --background: #FFD90F;
+    --padding-start: 0.5rem;
+    --padding-end: 0.5rem;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 56px;
+    border-bottom: 3px solid #e0bf0d;
+
+    ion-menu-button {
+      --color: #000000;
+      --padding-start: 0.25rem;
+      --padding-end: 0.25rem;
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .custom-searchbar {
+      --background: rgba(255, 255, 255, 0.95);
+      --color: #333;
+      --placeholder-color: #999;
+      border-radius: 20px;
+      margin: 0 0.3rem;
+      flex: 1;
+      height: 36px;
+      --box-shadow: none;
+
+      ::part(input) {
+        font-size: 13px;
+      }
+
+      ion-icon {
+        font-size: 18px;
+      }
+    }
+
+    ion-buttons {
+      --gap: 0;
+      margin: 0;
+
+      ion-button {
+        --padding-start: 0.25rem;
+        --padding-end: 0.25rem;
+        --color: #000000;
+        margin: 0;
+        min-width: auto;
+        min-height: auto;
+
+        ion-icon {
+          font-size: 28px;
+        }
+      }
+    }
+  }
+}
+
+ion-content {
+  --background: transparent;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  --padding-start: 0;
+  --padding-end: 0;
+}
+
+// Media queries para tablets
+@media (min-width: 768px) {
+  .content-wrapper {
+    padding: 1rem;
+    padding-top: 1rem;
+  }
+
+  .logo-container {
+    min-height: 180px;
+    margin-bottom: 1rem;
+
+    .simpson-logo {
+      max-width: 260px;
+    }
+  }
+
+  .app-title {
+    font-size: 3rem;
+    letter-spacing: 3px;
+    margin-bottom: 0.5rem;
+  }
+
+  .buttons-container {
+    gap: 1.2rem;
+    padding-bottom: 1rem;
+    padding-top: 1rem;
+
+    .button-row {
+      gap: 1.2rem;
+    }
+
+    .mosaic-button {
+      height: 130px;
+      border-radius: 14px;
+
+      .button-content {
+        gap: 0.6rem;
+
+        ion-icon {
+          font-size: 2.5rem;
+        }
+
+        span {
+          font-size: 0.95rem;
+        }
+      }
+    }
+  }
+
+  ion-header {
+    ion-toolbar {
+      min-height: 64px;
+
+      ion-menu-button {
+        font-size: 26px;
+      }
+
+      .custom-searchbar {
+        height: 40px;
+      }
+
+      ion-buttons {
+        ion-button {
+          ion-icon {
+            font-size: 32px;
+          }
+        }
+      }
+    }
+  }
 }

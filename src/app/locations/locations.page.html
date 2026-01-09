@@ -1,0 +1,47 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Locaciones</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="content-container">
+    <h2>Locaciones de Los Simpsons</h2>
+    <p>Aquí aparecerán las locaciones de la serie</p>
+    
+    <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+
+    <div *ngIf="error" class="error-state">
+      <ion-icon name="alert-circle"></ion-icon>
+      <p>{{ error }}</p>
+      <ion-button color="primary" (click)="loadLocations()">Reintentar</ion-button>
+    </div>
+
+    <div *ngIf="!loading && !error && locations.length === 0" class="empty-state">
+      <ion-icon name="location-outline"></ion-icon>
+      <p>No hay locaciones disponibles</p>
+    </div>
+
+    <ion-list *ngIf="locations.length > 0">
+      <ion-card *ngFor="let location of locations" class="location-card" (click)="openLocationDetail(location)">
+        <div class="card-clickable">
+          <div class="location-image-wrapper" *ngIf="location.image_path">
+            <img [src]="getLocationImage(location.image_path)" alt="{{ location.name }}" class="location-image">
+          </div>
+          <ion-card-content>
+            <div class="card-header">
+              <h2>{{ location.name }}</h2>
+            </div>
+            <div class="card-details">
+              <p *ngIf="location.town"><strong>Ciudad:</strong> {{ location.town }}</p>
+              <p *ngIf="location.use"><strong>Uso:</strong> {{ location.use }}</p>
+            </div>
+          </ion-card-content>
+        </div>
+      </ion-card>
+    </ion-list>
+  </div>
+</ion-content>

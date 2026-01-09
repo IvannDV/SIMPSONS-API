@@ -1,0 +1,51 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Personajes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="content-container">
+    <h2>Personajes de Los Simpsons</h2>
+    <p>Aquí aparecerán los personajes de la serie</p>
+    
+    <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+
+    <div *ngIf="error" class="error-state">
+      <ion-icon name="alert-circle"></ion-icon>
+      <p>{{ error }}</p>
+      <ion-button color="primary" (click)="loadCharacters()">Reintentar</ion-button>
+    </div>
+
+    <div *ngIf="!loading && !error && characters.length === 0" class="empty-state">
+      <ion-icon name="people-outline"></ion-icon>
+      <p>No hay personajes disponibles</p>
+    </div>
+
+    <ion-list *ngIf="characters.length > 0">
+      <ion-card *ngFor="let character of characters" class="character-card" (click)="openCharacterDetail(character)">
+        <div class="card-clickable">
+          <div class="character-image-wrapper" *ngIf="character.portrait_path">
+            <img [src]="getCharacterImage(character.portrait_path)" alt="{{ character.name }}" class="character-image">
+          </div>
+          <ion-card-content>
+            <div class="card-header">
+              <div class="card-title-section">
+                <h2>{{ character.name }}</h2>
+                <p class="status" [ngClass]="character.status === 'Alive' ? 'alive' : 'deceased'">{{ character.status }}</p>
+              </div>
+            </div>
+            <div class="card-details">
+              <p class="occupation"><strong>Ocupación:</strong> {{ character.occupation || 'N/A' }}</p>
+              <p class="age" *ngIf="character.age"><strong>Edad:</strong> {{ character.age }}</p>
+              <p class="gender" *ngIf="character.gender"><strong>Género:</strong> {{ character.gender }}</p>
+            </div>
+          </ion-card-content>
+        </div>
+      </ion-card>
+    </ion-list>
+  </div>
+</ion-content>

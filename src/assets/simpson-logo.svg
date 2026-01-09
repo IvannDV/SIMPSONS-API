@@ -1,0 +1,39 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fondo -->
+  <rect width="400" height="300" fill="#fff9e6"/>
+  
+  <!-- Texto "Los Simpsons" -->
+  <text x="200" y="80" font-size="48" font-weight="bold" text-anchor="middle" fill="#FF9500">
+    LOS SIMPSONS
+  </text>
+  
+  <!-- Círculo decorativo -->
+  <circle cx="200" cy="150" r="80" fill="#FFD700" stroke="#FF9500" stroke-width="3"/>
+  
+  <!-- Cara de Homer (simplified) -->
+  <circle cx="200" cy="150" r="70" fill="#FDB813"/>
+  
+  <!-- Ojos -->
+  <circle cx="180" cy="140" r="12" fill="white"/>
+  <circle cx="220" cy="140" r="12" fill="white"/>
+  <circle cx="180" cy="140" r="8" fill="black"/>
+  <circle cx="220" cy="140" r="8" fill="black"/>
+  
+  <!-- Nariz -->
+  <polygon points="200,150 195,160 205,160" fill="#FFA500"/>
+  
+  <!-- Boca -->
+  <path d="M 190 165 Q 200 175 210 165" stroke="black" stroke-width="2" fill="none"/>
+  
+  <!-- Orejas -->
+  <circle cx="120" cy="145" r="15" fill="#FDB813"/>
+  <circle cx="280" cy="145" r="15" fill="#FDB813"/>
+  
+  <!-- Pelo -->
+  <path d="M 140 100 Q 200 70 260 100" stroke="#333" stroke-width="3" fill="none"/>
+  
+  <!-- Decoración inferior -->
+  <text x="200" y="280" font-size="20" text-anchor="middle" fill="#FF9500" font-weight="bold">
+    API • Ionic • Angular
+  </text>
+</svg>

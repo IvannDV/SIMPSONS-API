@@ -1,0 +1,39 @@
+ion-menu {
+  --width: 70%;
+  max-width: 300px;
+
+  ion-header {
+    ion-toolbar {
+      --background: linear-gradient(90deg, #FF9500 0%, #FFB347 100%);
+    }
+  }
+
+  ion-content {
+    --background: #f2c0c1;
+
+    ion-list {
+      padding: 0;
+
+      ion-item {
+        --padding-start: 1rem;
+        --padding-end: 1rem;
+        border-bottom: 1px solid #e5e7eb;
+
+        ion-icon {
+          color: #FF9500;
+          margin-right: 1rem;
+          font-size: 22px;
+        }
+
+        ion-label {
+          font-size: 1rem;
+          font-weight: 500;
+        }
+
+        &:active {
+          --background: rgba(255, 149, 0, 0.1);
+        }
+      }
+    }
+  }
+}

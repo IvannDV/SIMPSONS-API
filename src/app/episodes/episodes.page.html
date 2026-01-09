@@ -1,0 +1,47 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Episodios</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="content-container">
+    <h2>Episodios de Los Simpsons</h2>
+    <p>Aquí aparecerán los episodios de la serie</p>
+    
+    <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+
+    <div *ngIf="error" class="error-state">
+      <ion-icon name="alert-circle"></ion-icon>
+      <p>{{ error }}</p>
+      <ion-button color="primary" (click)="loadEpisodes()">Reintentar</ion-button>
+    </div>
+
+    <div *ngIf="!loading && !error && episodes.length === 0" class="empty-state">
+      <ion-icon name="film-outline"></ion-icon>
+      <p>No hay episodios disponibles</p>
+    </div>
+
+    <ion-list *ngIf="episodes.length > 0">
+      <ion-card *ngFor="let episode of episodes" class="episode-card" (click)="openEpisodeDetail(episode)">
+        <div class="card-clickable">
+          <div class="episode-image-wrapper" *ngIf="episode.image_path">
+            <img [src]="getEpisodeImage(episode.image_path)" alt="{{ episode.name }}" class="episode-image">
+          </div>
+          <ion-card-content>
+            <div class="card-header">
+              <h2>{{ episode.name }}</h2>
+            </div>
+            <div class="card-details">
+              <p><strong>Temporada:</strong> {{ episode.season }} - <strong>Episodio:</strong> {{ episode.episode_number }}</p>
+              <p *ngIf="episode.airdate"><strong>Fecha:</strong> {{ episode.airdate }}</p>
+            </div>
+          </ion-card-content>
+        </div>
+      </ion-card>
+    </ion-list>
+  </div>
+</ion-content>

@@ -35,3 +35,70 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import "@ionic/angular/css/palettes/dark.system.css";
+
+/** Simpsons Global Styles **/
+
+// Fondo general temático
+ion-content {
+  --background: linear-gradient(180deg, #6FB7E9 0%, #75C9F1 100%);
+}
+
+// Toolbars con color amarillo Simpsons
+ion-toolbar {
+  --background: #FFD90F;
+  --color: #000000;
+  
+  ion-title {
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+  }
+  
+  ion-back-button {
+    --color: #000000;
+  }
+}
+
+// Headers
+ion-header {
+  ion-toolbar {
+    --border-width: 0 0 3px 0;
+    --border-color: #e0bf0d;
+  }
+}
+
+// Cards con estilo Simpsons
+ion-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  
+  ion-card-header {
+    background: linear-gradient(135deg, #FFD90F 0%, #FFA500 100%);
+    color: #000000;
+    font-weight: 700;
+  }
+}
+
+// Botones con estilo Simpsons
+ion-button {
+  --border-radius: 12px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.5px;
+}
+
+// Spinners
+ion-spinner {
+  --color: #FFD90F;
+}
+
+// Labels
+ion-label {
+  font-weight: 500;
+}
+
+// Items
+ion-item {
+  --background: rgba(255, 255, 255, 0.95);
+  --border-radius: 12px;
+  margin-bottom: 8px;
+}

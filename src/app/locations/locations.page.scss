@@ -1,0 +1,153 @@
+.content-container {
+  padding: 1rem;
+  background: transparent;
+  min-height: 100vh;
+
+  h2 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: #222428;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(255, 217, 15, 0.3);
+  }
+
+  > p {
+    color: #222428;
+    margin-bottom: 2rem;
+    font-weight: 500;
+  }
+}
+
+ion-spinner {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  text-align: center;
+
+  ion-icon {
+    font-size: 4rem;
+    color: #d1d5db;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    color: #9ca3af;
+    font-size: 1.1rem;
+  }
+}
+
+.error-state {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  text-align: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  border-radius: 12px;
+  margin: 1rem;
+
+  ion-icon {
+    font-size: 3.5rem;
+    color: #ef4444;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    color: #dc2626;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  ion-button {
+    margin-top: 0.5rem;
+  }
+}
+
+ion-list {
+  ion-card {
+    &.location-card {
+      margin: 1rem 0.5rem;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+      }
+
+      .card-clickable {
+        display: block;
+      }
+
+      .location-image-wrapper {
+        width: 100%;
+        height: 250px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #7EC850 0%, #a0d97c 100%);
+
+        .location-image {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+      }
+
+      ion-card-content {
+        padding: 1.5rem;
+
+        .card-header {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          margin-bottom: 1rem;
+
+          .avatar-icon {
+            font-size: 3rem;
+            color: #b18fb2;
+            flex-shrink: 0;
+          }
+
+          .card-title-section {
+            flex: 1;
+
+            h2 {
+              color: #1f2937;
+              font-weight: 700;
+              margin: 0 0 0.5rem 0;
+              font-size: 1.3rem;
+            }
+          }
+        }
+
+        .card-details {
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem;
+
+          p {
+            color: #6b7280;
+            font-size: 0.95rem;
+            margin: 0;
+
+            strong {
+              color: #1f2937;
+            }
+          }
+        }
+      }
+    }
+  }
+}

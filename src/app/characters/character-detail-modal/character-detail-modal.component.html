@@ -1,0 +1,54 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button (click)="closeModal()">
+        <ion-icon name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{ character?.name }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="modal-content" *ngIf="character">
+    <div class="character-image-wrapper" *ngIf="character.portrait_path">
+      <img [src]="getCharacterImage(character.portrait_path)" alt="{{ character.name }}" class="character-image">
+    </div>
+
+    <h1>{{ character.name }}</h1>
+    
+    <p class="status" [ngClass]="character.status === 'Alive' ? 'alive' : 'deceased'">
+      {{ character.status }}
+    </p>
+
+    <div class="detail-section">
+      <h3>Información General</h3>
+      <div class="detail-row">
+        <span class="label">Ocupación:</span>
+        <span class="value">{{ character.occupation || 'N/A' }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Edad:</span>
+        <span class="value">{{ character.age || 'N/A' }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Género:</span>
+        <span class="value">{{ character.gender || 'N/A' }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Fecha de Nacimiento:</span>
+        <span class="value">{{ character.birthdate || 'N/A' }}</span>
+      </div>
+    </div>
+
+    <div class="detail-section" *ngIf="character.phrases && character.phrases.length > 0">
+      <h3>Frases Famosas</h3>
+      <div class="phrases-list">
+        <div class="phrase-item" *ngFor="let phrase of character.phrases.slice(0, 5)">
+          <ion-icon name="chatbubbles-outline"></ion-icon>
+          <span>"{{ phrase }}"</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>
